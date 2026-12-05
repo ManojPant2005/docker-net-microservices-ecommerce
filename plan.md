@@ -1,48 +1,41 @@
 # Phase 1: Docker Basics + 1 API (Day 1-5)
-Day 1: What is Docker? (Zomato Box analogy) + Install Docker Desktop + Your first hello-world container
-Day 2: Dockerfile explained + Dockerize your existing Product API (no DB yet)
-Day 3: SQL Server in Docker + Volumes explained (Why your data disappears without volume)
-Day 4: Make API talk to SQL Server container + Networks explained
-Day 5: docker-compose - Combine API + SQL Server in one file
-
+Day 1: What is Docker? 【entity-Zomato¦canonical_name=Zomato】 Box analogy + Install + hello-world
+Day 2: Dockerfile + Dockerize Product API (.NET 10, no DB)
+Day 3: SQL Server in Docker + Volumes (why data disappears)
+Day 4: API talks to SQL Server + Networks (container name vs localhost)
+Day 5: docker-compose - Combine API + SQL in one file
 
 # Phase 2: 2 Microservices + PostgreSQL (Day 6-12)
-Day 6: Split Monolith -> Create Order Service (Clean architecture)
+Day 6: Split to 2 services - Create Order Service
 Day 7: PostgreSQL in Docker - Why microservices use different DBs
-Day 8: Docker Networking Deep Dive - How Product & Order talk to each other
-Day 9: docker-compose v2 - 3 services (Product API, Order API, 2 DBs)
-Day 10: Inter-service HTTP call: Order Service calls Product Service to check stock
-Day 11: Environment Variables & Secrets in Docker
+Day 8: Service Discovery - How Order calls Product via http://product-service
+Day 9: docker-compose v2 - 4 containers (2 APIs + 2 DBs)
+Day 10: Inter-service HTTP call - Order checks Product stock
+Day 11: Env Variables & Secrets in Docker
 Day 12: Health Checks + Restart Policy
 
-
 # Phase 3: SQLite + DB Comparison (Day 13-18)
-Day 13: Add SQLite for Order Service dev mode - File vs Server DB
-Day 14: SQL Server vs PostgreSQL vs SQLite - When to use what (Real example)
-Day 15: Data Persistence - Volumes for all 3 DBs
-Day 16: EF Core Migrations in Docker - How to auto-migrate
-Day 17: Seed Data in Docker
-Day 18: Refactor - Product Service -> PostgreSQL, Order Service -> SQLite (Prod: SQL Server option)
-
+Day 13: Add SQLite for Order Service - File vs Server DB
+Day 14: SQL Server vs PostgreSQL vs SQLite - When to use what
+Day 15: EF Core Migrations in Docker (auto-migrate on container start)
+Day 16: Seed Data in Docker
+Day 17: Refactor - Product->PostgreSQL, Order->SQLite, SQL Server as prod option
+Day 18: Clean up - One docker-compose for all DBs with volumes
 
 # Phase 4: Angular Client (Day 19-23)
-Day 19: Create Angular Client + Dockerfile for Angular (Multi-stage build explained)
-Day 20: Nginx for Angular in Docker - Why we need it
-Day 21: CORS in microservices - Fix it in Docker network
-Day 22: Wire up Angular -> Product + Order APIs
-Day 23: docker-compose for full stack - Frontend + Backend
-
+Day 19: Angular + Dockerfile (Multi-stage) + Fix CORS in Docker
+Day 20: Nginx for Angular - Why we need it in Docker
+Day 21: Wire Angular to Product & Order APIs via Gateway
+Day 22: Full stack docker-compose - Frontend + Backend
+Day 23: Buffer / Bug fix day
 
 # Phase 5: Gateway + Caching + Messaging (Day 24-27)
-Day 24: API Gateway with YARP - Single entry point
+Day 24: YARP API Gateway - Single entry point :7000
 Day 25: Redis in Docker + Cache Product Service
-Day 26: RabbitMQ in Docker - Async Order Created event
-Day 27: Observability - Logs, docker logs and health endpoints
-
+Day 26: RabbitMQ in Docker - Async OrderCreated event
+Day 27: Logs, docker logs, health endpoints
 
 # Phase 6: Production Ready (Day 28-30)
-Day 28: Optimize Docker images (Alpine vs SDK)
-Day 29: .dockerignore, README, Architecture Diagram
-Day 30: Push to GitHub with clean commits + Make it public
-
-
+Day 28: Optimize images - Alpine, .dockerignore
+Day 29: Final README, ARCHITECTURE.md polish
+Day 30: Push to GitHub public with clean commits
