@@ -113,5 +113,4 @@ For a step-by-step Day 1 setup, see [docs/GETTING_STARTED.md](./docs/GETTING_STA
 This project is a hands-on demonstration of Docker and microservices skills, built to be inspected, run, and extended.
 
 ---
-
-*Started: December 2025 · Stack: .NET 10 LTS · License: MIT*
+*Day 1 of 30 - Started: Dec 2025 | Stack: .NET 10 LTS*
