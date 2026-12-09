@@ -1,0 +1,16 @@
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\bin\Debug\net10.0\ProductService.Infrastructure.deps.json
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\bin\Debug\net10.0\ProductService.Infrastructure.dll
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\bin\Debug\net10.0\ProductService.Infrastructure.pdb
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\bin\Debug\net10.0\ProductService.Domain.dll
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\bin\Debug\net10.0\ProductService.Domain.pdb
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.csproj.AssemblyReference.cache
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.AssemblyInfoInputs.cache
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.AssemblyInfo.cs
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.sourcelink.json
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductS.4D387919.Up2Date
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.dll
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\refint\ProductService.Infrastructure.dll
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ProductService.Infrastructure.pdb
+D:\Manoj\Learn\MCs\EcomLite-Microservices\src\Services\Product\ProductService.Infrastructure\obj\Debug\net10.0\ref\ProductService.Infrastructure.dll
