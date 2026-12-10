@@ -1,18 +1,36 @@
+# ============================================
+# Environment / secrets
+# ============================================
+.env
+.env.*
+!.env.example
+
+# ============================================
 # Visual Studio
+# ============================================
 .vs/
 **/.vs/
 
+# ============================================
 # Build output
+# ============================================
 [Bb]in/
 [Oo]bj/
 **/[Bb]in/
 **/[Oo]bj/
 
+# ============================================
 # User-specific files
+# ============================================
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 
+# ============================================
 # Docker
-**/.dockerignore   # only if you don't want to track it (usually you DO want to track .dockerignore)
+# ============================================
+# Track .dockerignore — it belongs in the repo.
+# Uncomment the next line only if you really
+# don't want to track it (unusual).
+# **/.dockerignore
