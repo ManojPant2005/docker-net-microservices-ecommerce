@@ -5,6 +5,7 @@ WORKDIR /src
 COPY ProductService.Domain/*.csproj ProductService.Domain/
 COPY ProductService.Infrastructure/*.csproj ProductService.Infrastructure/
 COPY ProductService.Api/*.csproj ProductService.Api/
+COPY ProductService.Application/*.csproj ProductService.Application/
 RUN dotnet restore ProductService.Api/ProductService.Api.csproj
 
 # 2) copy the rest and publish
