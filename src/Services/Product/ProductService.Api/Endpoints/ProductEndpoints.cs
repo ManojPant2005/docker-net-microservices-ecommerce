@@ -44,9 +44,6 @@ namespace ProductService.Api.Endpoints
 					await validator.ValidateAndThrowAsync(cmd, ct);
 					return await handler.Handle(cmd, ct) ? Results.NoContent() : Results.NotFound();
 				});
-
-  // put this below the class, or in its own file
-
 		}
 	}
 }
