@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
-using ProductService.Domain;
+using ProductService.Application.Abstractions; 
 using ProductService.Domain.Entities;
+
 
 namespace ProductService.Infrastructure.Persistence;
 
-public class ProductDbContext(DbContextOptions<ProductDbContext> options) : DbContext(options)
+public class ProductDbContext(DbContextOptions<ProductDbContext> options)
+	: DbContext(options), IProductDbContext
 {
     public DbSet<Product> Products => Set<Product>();
 
