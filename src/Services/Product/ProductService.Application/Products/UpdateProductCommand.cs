@@ -6,8 +6,7 @@ namespace ProductService.Application.Products;
 public record UpdateProductCommand(
 	Guid Id,
 	string Name,
-	decimal Price,
-	int Stock
+	decimal Price
 ) : ICommand<bool>;
 
 public class UpdateProductValidator : AbstractValidator<UpdateProductCommand>
@@ -17,7 +16,6 @@ public class UpdateProductValidator : AbstractValidator<UpdateProductCommand>
 		RuleFor(x => x.Id).NotEmpty();
 		RuleFor(x => x.Name).NotEmpty().MaximumLength(200);
 		RuleFor(x => x.Price).GreaterThan(0);
-		RuleFor(x => x.Stock).GreaterThanOrEqualTo(0);
 	}
 }
 

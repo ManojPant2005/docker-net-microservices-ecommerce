@@ -1,37 +1,37 @@
 using Microsoft.EntityFrameworkCore;
-using ProductService.Domain.Entities;
+using ProductService.Api.Endpoints;
+using ProductService.Api.Middleware;
+using ProductService.Application;
+using ProductService.Infrastructure;
 using ProductService.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
-builder.Services.AddDbContext<ProductDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-    app.MapOpenApi();
+app.UseExceptionHandler();
 
-// TEMPORARY: creates tables on startup. We replace this with EF migrations on Day 15.
-using (var scope = app.Services.CreateScope())
+if (app.Environment.IsDevelopment())
 {
-    var db = scope.ServiceProvider.GetRequiredService<ProductDbContext>();
-    db.Database.EnsureCreated();
+	app.MapOpenApi();                                   // /openapi/v1.json
+	app.UseSwaggerUI(o =>
+	{
+		o.SwaggerEndpoint("/openapi/v1.json", "Product API v1");
+		o.RoutePrefix = "swagger";                      // UI at /swagger
+	});
 }
 
+// TEMPORARY until Day 15 (migrations)
+using (var scope = app.Services.CreateScope())
+	scope.ServiceProvider.GetRequiredService<ProductDbContext>().Database.EnsureCreated();
+
 app.MapGet("/health", () => Results.Ok("healthy"));
-
-// TEMPORARY: endpoints talk to DbContext directly.
-// On Day 6 we move this into CQRS handlers.
-app.MapGet("/api/products", async (ProductDbContext db) =>
-    await db.Products.AsNoTracking().ToListAsync());
-
-app.MapPost("/api/products", async (Product product, ProductDbContext db) =>
-{
-    db.Products.Add(product);
-    await db.SaveChangesAsync();
-    return Results.Created($"/api/products/{product.Id}", product);
-});
+app.MapProductEndpoints();
 
 app.Run();

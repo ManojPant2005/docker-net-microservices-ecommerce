@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using ProductService.Application.Abstractions;
 using ProductService.Application.Products;
+using static ProductService.Domain.Entities.Product;
 
 namespace ProductService.Api.Endpoints
 {
@@ -25,22 +26,27 @@ namespace ProductService.Api.Endpoints
 				return Results.Created($"/api/products/{id}", new { id });
 			});
 
+
 			group.MapDelete("/{id:guid}", async (
 				Guid id,
-				IValidator<DeleteProductCommand> validator,
 				ICommandHandler<DeleteProductCommand, bool> handler,
 				CancellationToken ct) =>
-			{
-				var cmd = new DeleteProductCommand(id);
-
-				await validator.ValidateAndThrowAsync(cmd, ct);
-
-				var deleted = await handler.Handle(cmd, ct);
-
-				return deleted
+				await handler.Handle(new DeleteProductCommand(id), ct)
 					? Results.NoContent()
-					: Results.NotFound();
-			});
+					: Results.NotFound());
+
+
+			group.MapPut("/{id:guid}", async (Guid id, UpdateProductRequest body,
+				IValidator<UpdateProductCommand> validator,
+				ICommandHandler<UpdateProductCommand, bool> handler, CancellationToken ct) =>
+				{
+					var cmd = new UpdateProductCommand(id, body.Name, body.Price);
+					await validator.ValidateAndThrowAsync(cmd, ct);
+					return await handler.Handle(cmd, ct) ? Results.NoContent() : Results.NotFound();
+				});
+
+  // put this below the class, or in its own file
+
 		}
 	}
 }
