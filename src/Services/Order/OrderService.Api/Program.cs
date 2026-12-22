@@ -1,4 +1,5 @@
 using OrderService.Api.Clients;
+using OrderService.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,19 +14,17 @@ builder.Services.AddHttpClient<IProductClient, ProductClient>(client =>
 	client.BaseAddress = new Uri(baseUrl);
 	client.Timeout = TimeSpan.FromSeconds(5);
 });
+builder.Services.AddScoped<IOrderServices, OrderServices>();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+	app.MapOpenApi();
+	app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "Order API v1"));
 }
 
 app.UseHttpsRedirection();
-
-
-
-
 
 app.Run();
 

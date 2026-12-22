@@ -1,5 +1,4 @@
 ﻿using OrderService.Api.DTOs;
-
 namespace OrderService.Api.Clients
 {
 	public interface IProductClient
@@ -7,6 +6,4 @@ namespace OrderService.Api.Clients
 		Task<ProductResponse?> GetByIdAsync(Guid id, CancellationToken ct);
 	}
 }
-
-
 
